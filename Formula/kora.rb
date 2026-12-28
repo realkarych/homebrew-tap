@@ -1,28 +1,28 @@
 class Kora < Formula
   desc "Self-hosted orchestration for coding agents"
   homepage "https://github.com/realkarych/kora"
-  version "0.1.2"
+  version "0.1.3"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/realkarych/kora/releases/download/v0.1.2/kora-0.1.2-darwin-arm64.tar.gz", using: :nounzip
-      sha256 "fbcd7e9f7cc61d5a66cb18c730121b3b2927c333950abeec4715a2fe8f5b68eb"
+      url "https://github.com/realkarych/kora/releases/download/v0.1.3/kora-0.1.3-darwin-arm64.tar.gz", using: :nounzip
+      sha256 "998e1649dc0b85aa587e59eb4efeca42b99eaaace507afeefa4a0eef2c364204"
     end
     on_intel do
-      url "https://github.com/realkarych/kora/releases/download/v0.1.2/kora-0.1.2-darwin-amd64.tar.gz", using: :nounzip
-      sha256 "03341b41acca9e16eff7b634fa85e315d3b52da24906d99535039e0457edc57a"
+      url "https://github.com/realkarych/kora/releases/download/v0.1.3/kora-0.1.3-darwin-amd64.tar.gz", using: :nounzip
+      sha256 "f849a60960ff7cb6bdb44f73f2b1198af72bd6a43b11d7366b9391f5a6b7239c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/realkarych/kora/releases/download/v0.1.2/kora-0.1.2-linux-arm64.tar.gz", using: :nounzip
-      sha256 "b13f86f2b7e2356ae85cc4c83a43b6128244fda59441d8e4eb1fb2f6b5fd6f3f"
+      url "https://github.com/realkarych/kora/releases/download/v0.1.3/kora-0.1.3-linux-arm64.tar.gz", using: :nounzip
+      sha256 "282438878fc6c4134ac762e79d1f17dd89ebdabfe882180adaff91a9645f6344"
     end
     on_intel do
-      url "https://github.com/realkarych/kora/releases/download/v0.1.2/kora-0.1.2-linux-amd64.tar.gz", using: :nounzip
-      sha256 "946752f93d05366af80b4e4b5703170c1dd276e1dd5de7fe773741de03f7568f"
+      url "https://github.com/realkarych/kora/releases/download/v0.1.3/kora-0.1.3-linux-amd64.tar.gz", using: :nounzip
+      sha256 "9976de806b09568dde3facb299f1fa8d51694ae16c45754353a141803f855568"
     end
   end
 
