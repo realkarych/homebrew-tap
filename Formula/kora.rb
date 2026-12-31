@@ -1,28 +1,28 @@
 class Kora < Formula
   desc "Self-hosted orchestration for coding agents"
   homepage "https://github.com/realkarych/kora"
-  version "0.1.3"
+  version "0.2.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/realkarych/kora/releases/download/v0.1.3/kora-0.1.3-darwin-arm64.tar.gz", using: :nounzip
-      sha256 "998e1649dc0b85aa587e59eb4efeca42b99eaaace507afeefa4a0eef2c364204"
+      url "https://github.com/realkarych/kora/releases/download/v0.2.0/kora-0.2.0-darwin-arm64.tar.gz", using: :nounzip
+      sha256 "7b3aa96462fa0228dcb3b3c00ae149cb66a2fde18fd6ffe23241e4c2bb9edba9"
     end
     on_intel do
-      url "https://github.com/realkarych/kora/releases/download/v0.1.3/kora-0.1.3-darwin-amd64.tar.gz", using: :nounzip
-      sha256 "f849a60960ff7cb6bdb44f73f2b1198af72bd6a43b11d7366b9391f5a6b7239c"
+      url "https://github.com/realkarych/kora/releases/download/v0.2.0/kora-0.2.0-darwin-amd64.tar.gz", using: :nounzip
+      sha256 "9612563c2278222ed9c1dc5ff6d7949487cae06fc448c642e6f3b2c70f963dc3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/realkarych/kora/releases/download/v0.1.3/kora-0.1.3-linux-arm64.tar.gz", using: :nounzip
-      sha256 "282438878fc6c4134ac762e79d1f17dd89ebdabfe882180adaff91a9645f6344"
+      url "https://github.com/realkarych/kora/releases/download/v0.2.0/kora-0.2.0-linux-arm64.tar.gz", using: :nounzip
+      sha256 "78df4419d9e0bcd2040fcf4c6dab97d8bd2f2620a337b3a84c8f75dbd29d7272"
     end
     on_intel do
-      url "https://github.com/realkarych/kora/releases/download/v0.1.3/kora-0.1.3-linux-amd64.tar.gz", using: :nounzip
-      sha256 "9976de806b09568dde3facb299f1fa8d51694ae16c45754353a141803f855568"
+      url "https://github.com/realkarych/kora/releases/download/v0.2.0/kora-0.2.0-linux-amd64.tar.gz", using: :nounzip
+      sha256 "f881ecd14949cf0c0ee8930fd8f528bfed8abbd2b86ef01abab1ba356f451fac"
     end
   end
 
@@ -47,7 +47,11 @@ class Kora < Formula
           [[ -d $1 && ! -L $1 && -O $1 && $(find "$1" -prune -perm 0700) == "$1" ]] || refuse
       }
 
-      [[ ${HOME:-} == /* && -O $HOME && ! -L $HOME ]] || refuse
+      if [[ -z ${HOME:-} ]]; then
+          echo "kora: set HOME to your home directory to run the Homebrew installation" >&2
+          exit 1
+      fi
+      [[ $HOME == /* && -O $HOME && ! -L $HOME ]] || refuse
       base=$HOME/.kora-homebrew
       name=#{File.basename(archive, ".tar.gz")}
       digest=#{stable.checksum}
